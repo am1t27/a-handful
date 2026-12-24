@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" class="early">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Averse, umbrella makers and menders</title>
+<meta name="description" content="Averse makes eight-rib umbrellas and mends them. Umbrellas for people who would rather not.">
+<meta name="theme-color" content="#6b7680">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./tex/first.webp" as="image">
+<script>document.documentElement.style.setProperty('--u', Math.min(1.05, Math.max(.42, .28 + innerWidth * .00035)));</script>
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<a class="skip" href="#canopies">Skip to the canopies</a>
+
+<div id="street">
+<div id="ground" aria-hidden="true"></div>
+<main>
+  <section id="arrival" data-zone="fan">
+    <h1 class="paint" data-paint><span class="line"><span>AVERSE</span></span></h1>
+    <div class="copy" data-patch>
+      <p class="lead">Umbrellas for people who would rather not.</p>
+      <p>Averse is French for a downpour, and English for not wanting one. We make eight-rib umbrellas, and we mend them.</p>
+      <div class="row"><a class="block" href="#canopies">Choose a canopy</a><p class="hint"><span class="fine">Your pointer is an umbrella. Press and turn to spin it dry.</span><span class="coarse">The umbrella down here is yours. Hold it, or drag it sideways, to carry it.</span></p></div>
+    </div>
+  </section>
+
+  <section id="crossing" data-zone="asphalt">
+    <h2 class="zebra" data-paint="zebra">
+      <span class="stripe"><span class="line"><span>The rain only ever</span></span></span>
+      <span class="stripe"><span class="line"><span>sees the top of you.</span></span></span>
+      <span class="stripe"><span class="line"><span>That is the side</span></span></span>
+      <span class="stripe"><span class="line"><span>we design.</span></span></span>
+      <span class="stripe" aria-hidden="true"></span>
+    </h2>
+    <div class="copy" data-patch>
+      <p>From a second-floor window a wet street is all umbrellas. We draw ours for that window: flat colour, a taut edge, eight seams that meet at one point.</p>
+    </div>
+  </section>
+
+  <section id="making" data-zone="sett">
+    <h2 class="paint" data-paint><span class="line"><span>Underneath,</span></span> <span class="line"><span>it is a machine.</span></span></h2>
+    <ol class="facts">
+      <li><div class="card" data-patch><h3>Eight ribs</h3><p>Each one is a steel channel, U-shaped in section, so it bends with a gust and comes back. Samuel Fox patented that section in 1852 and called it the Paragon.</p></div></li>
+      <li><div class="card" data-patch><h3>Eight stretchers</h3><p>One from the middle of every rib down to the runner. Move the runner and all eight lift together.</p></div></li>
+      <li><div class="card" data-patch><h3>The runner</h3><p>It slides up the shaft until a small spring steps out underneath it. The click is that spring.</p></div></li>
+      <li><div class="card" data-patch><h3>One piece of wood</h3><p>Shaft and handle are a single stick, bent at one end. Every stick grows differently, so this is the slow part, and the part you hold.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="canopies" data-zone="slab">
+    <h2 class="paint" data-paint><span class="line"><span>Six kinds of rain</span></span></h2>
+    <div class="copy" data-patch>
+      <p class="lead">Pick one up.</p>
+      <p>You will carry it for the rest of the street. Each is named after a kind of rain the French have a word for.</p>
+    </div>
+    <ul class="square" id="picker"></ul>
+    <p class="vh" id="picked" role="status"></p>
+  </section>
+
+  <section id="mending" data-zone="gutter">
+    <h2 class="paint" data-paint><span class="line"><span>Bring</span></span> <span class="line"><span>the bones.</span></span></h2>
+    <div class="copy" data-patch>
+      <p class="lead">We mend any umbrella we made.</p>
+      <p>A blown-out umbrella is mostly a working umbrella facing the wrong way. This one only needs a firm hand.</p>
+      <p class="row"><button class="block hold" id="mend" type="button"><i aria-hidden="true"></i><span>Press and hold to turn it back</span></button><a class="block" id="mended" href="#ticket" hidden>Get a claim ticket</a></p>
+      <p class="hint" id="mend-status" role="status"><span class="fine">With a keyboard, Enter does it in one go.</span></p>
+    </div>
+    <div class="wreck" id="wreck" aria-hidden="true"></div>
+  </section>
+
+  <section id="ticket" data-zone="porch">
+    <h2 class="paint" data-paint><span class="line"><span>Leave it</span></span> <span class="line"><span>with us.</span></span></h2>
+    <form class="copy" data-patch id="claim">
+      <p class="lead">Make a claim ticket for the umbrella you want.</p>
+      <p>It is a keepsake, not an order. Nothing is sent anywhere.</p>
+      <fieldset><legend>Canopy</legend><div class="chips" id="t-canopy"></div></fieldset>
+      <fieldset><legend>Handle</legend><div class="chips woods" id="t-wood"></div></fieldset>
+      <p class="field"><label for="t-init">Initials for the brass band, up to three</label><input id="t-init" name="initials" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" size="4"></p>
+      <p class="row"><button class="block" type="submit">Download the ticket</button></p>
+      <p class="hint" id="t-status" role="status"></p>
+    </form>
+    <div class="mat"><canvas id="ticket-canvas" width="900" height="1500" role="img" aria-label="Claim ticket preview"></canvas></div>
+  </section>
+
+  <section id="after" data-zone="fan">
+    <h2 class="paint" data-paint><span class="line"><span>Then it</span></span> <span class="line"><span>stops.</span></span></h2>
+    <div class="copy" data-patch>
+      <p class="lead">Umbrellas down. You have the street to yourself.</p>
+      <p class="row"><a class="block" href="#ticket">Get your ticket</a></p>
+    </div>
+  </section>
+</main>
+<footer data-patch class="copy">
+  <p><a href="#arrival">Walk back up the street</a></p>
+  <p><a href="../">See the other shops in this collection</a></p>
+  <p>Averse is an imagined maker. Stone and asphalt from Poly Haven, public domain. Set in Barlow.</p>
+</footer>
+</div>
+<nav class="kerb" aria-label="Along the street">
+  <ol>
+    <li><a href="#arrival"><span>Arrival</span></a></li>
+    <li><a href="#crossing"><span>The crossing</span></a></li>
+    <li><a href="#making"><span>Making</span></a></li>
+    <li><a href="#canopies"><span>Canopies</span></a></li>
+    <li><a href="#mending"><span>Mending</span></a></li>
+    <li><a href="#ticket"><span>Claim ticket</span></a></li>
+    <li><a href="#after"><span>It stops</span></a></li>
+  </ol>
+  <button class="marker" id="you" type="button" aria-describedby="you-help"><canvas width="96" height="96" aria-hidden="true"></canvas><span class="vh">Your umbrella</span></button>
+  <p id="you-help" class="vh">Arrow keys walk your umbrella across the street. Space or Enter spins it dry.</p>
+</nav>
+<button class="sound" id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="off" d="M15.4 9.4l5 5.2M20.4 9.4l-5 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Hear the rain</span></button>
+
+<div id="air" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+<script>(function () { var h = document.querySelector("#arrival h1"), c = document.querySelector("#arrival .copy"), z = parseFloat(getComputedStyle(h.querySelector(".line > span")).fontSize); h.style.setProperty("--k", Math.min(3.5, Math.max(.7, (c.getBoundingClientRect().top - h.getBoundingClientRect().top - Math.max(18, innerHeight * .028)) / (z * .7))).toFixed(4)); })();</script>
+
+</body>
+</html>

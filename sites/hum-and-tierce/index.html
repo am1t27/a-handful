@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hum &amp; Tierce, bellfounders</title>
+<meta name="description" content="Draw the outline of a bell, cast it in bronze, and ring what you drew.">
+<meta name="theme-color" content="#cfe2d7">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../node_modules/@fontsource-variable/grenze-gotisch/files/grenze-gotisch-latin-wght-normal.woff2">
+<script>var ours; try { ours = sessionStorage.getItem('ours') } catch (e) {} if (/[?&]bell=([0-9a-z]{12}|[0-9a-z]{18})(&|$)/.test(location.search) && ours !== location.search && !/[?&]freeze/.test(location.search)) document.documentElement.classList.add('sent', /[?&]text=[^&]/.test(location.search) ? 'worded' : 'plain')</script>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<div id="sheet" aria-hidden="true"></div>
+<canvas id="live" aria-hidden="true"></canvas>
+<svg id="drawing" aria-hidden="true"></svg>
+
+<header class="top">
+  <p class="brandbox"><a class="brand" href="#drawing-room">Hum &amp; Tierce</a> <span class="trade">Bellfounders</span></p>
+  <button class="sound" type="button" aria-pressed="true"><svg viewBox="0 0 40 24" aria-hidden="true"><path class="bellmark" d="M20 3c-4 0-5 4-5.5 8-.4 3-1.5 5-3.5 6.500h18c-2-1.5-3.1-3.5-3.5-6.500C25 7 24 3 20 3Z"/><path class="wave" d="M7 7c-2.5 3-2.5 7 0 10M33 7c2.5 3 2.5 7 0 10"/><path class="off" d="M6 21 34 3"/></svg><span>Sound on</span></button>
+</header>
+
+<section class="gift" aria-label="A bell for you">
+  <p class="gift-lead"><span class="if-worded">Somebody had these words cast for you.</span><span class="if-plain">Somebody cast this bell for you.</span></p>
+  <p class="gift-bell">&nbsp;</p>
+  <p class="gift-do"><button class="big" type="button">Ring it</button> <button class="see" type="button">See how it is drawn</button></p>
+</section>
+
+<nav class="measure" aria-label="Sections"><ol></ol></nav>
+
+<main id="main">
+  <section id="drawing-room" class="chapter" data-name="Drawing" style="--len: 1.5">
+    <div class="hold">
+      <div class="hero-copy">
+        <h1>Draw a bell. Then ring&nbsp;it.</h1>
+        <p class="lede"><span class="tall">Pull any point on the section and the bronze follows. Then pull the clapper aside and let go.</span><span class="low">Pick a shape, then pull the clapper aside and let go. Turn the phone upright to draw your own.</span></p>
+        <div class="shapes" role="group" aria-label="Start from a shape"></div>
+      </div>
+      <div class="handles" role="group" aria-label="Shape of the bell"></div>
+      <div class="reading" aria-live="polite">
+        <p class="note"><span class="note-name">G</span><span class="note-more"></span></p>
+        <p class="verdict"></p>
+        <p class="meaning"></p>
+      </div>
+      <div class="scale" role="img" aria-label=""><div class="scale-in"></div></div>
+      <button class="clapper-grip" type="button" aria-label="Pull the clapper and let go"></button>
+      <div class="ring-controls">
+        <button class="strike big" type="button">Strike</button>
+        <p class="keys">Space strikes. Hold Shift to strike&nbsp;hard.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="loam" class="chapter" data-name="Loam" style="--len: 3.6">
+    <div class="hold"><div class="copy at-left">
+      <h2>First, a bell made of&nbsp;mud</h2>
+      <p>Two boards are cut to your outline and swept round a post. The loam is wet sand and clay, often with straw and horse manure in it, and it keeps whatever shape the board leaves.</p>
+      <p class="step" data-from="0" data-to=".46">The first board shapes the core, which is the inside of your bell.</p>
+      <p class="step" data-from=".46" data-to=".82">The second shapes the cope, which is the outside.</p>
+      <p class="step" data-from=".82" data-to="1.1">Closed up, the gap between them is a bell with no metal in it.</p>
+    </div></div>
+  </section>
+
+  <section id="pour" class="chapter" data-name="Pour" style="--len: 4.6">
+    <div class="hold"><div class="copy at-right">
+      <h2>Eleven hundred degrees</h2>
+      <p>Seventy-eight parts copper, twenty-two of tin, poured at about 1,100&nbsp;°C in one stream. The mould fills from the lip up.</p>
+      <p>Founders use anything from 20 to 26 parts of tin. More of it and the bell rings for longer.</p>
+      <p class="step" data-from=".5" data-to="1.1">A real bell then cools in its mould for days, sometimes weeks. This one opens early, so that you can see it.</p>
+    </div>
+    <div class="thermo"><p><span class="deg">1,100</span>&nbsp;°C</p><p class="thermo-say">Pouring</p></div></div>
+  </section>
+
+  <section id="tuning" class="chapter" data-name="Tuning" style="--len: 2.8">
+    <div class="hold"><div class="copy at-left">
+      <h2>Five notes in one&nbsp;bell</h2>
+      <p>A bell is cast a little thick, then turned on a vertical lathe. Metal comes off the inside until five partials agree. None of it can be put back.</p>
+      <p>Press and hold a line to bow that partial alone; move along it to press harder. Sand gathers where the bell stands still.</p>
+    </div>
+    <div class="strings" role="group" aria-label="The five partials"></div></div>
+  </section>
+
+  <section id="tower" class="chapter" data-name="Tower" style="--len: 2">
+    <div class="hold"><div class="paper"><ol class="bell-numbers" aria-hidden="true"></ol>
+      <div class="copy tower-copy">
+        <h2>Nobody plays a&nbsp;tune</h2>
+        <p>Your bell is the tenor, with five more scaled from it. Each turns full circle, and from one row to the next no bell may move more than one place.</p>
+        <p>Plain Bob Minor does that for sixty rows without repeating one, then comes home. Ring it, and it writes itself here.</p>
+      </div>
+      <div class="method" role="img" aria-label="Plain Bob Minor, written out as sixty rows while it is rung, with one bell's path drawn as a blue line"><div class="strip"></div></div>
+      <div class="bar">
+        <div class="calls">
+          <button class="big" type="button" data-call="bob">Go Plain Bob</button>
+          <button type="button" data-call="rounds">Ring rounds</button>
+          <button type="button" data-call="stand" disabled>Stand</button>
+        </div>
+        <p class="home-end"><span class="home-say" role="status"></span> <button class="take-line" type="button">Download the blue line</button></p>
+        <fieldset class="follow"><legend>Follow the blue line of</legend><div></div></fieldset>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="weather" class="chapter" data-name="Weather" style="--len: 3.8">
+    <div class="hold"><div class="copy at-right">
+      <h2>Four hundred years of&nbsp;rain</h2>
+      <p class="step" data-from="0" data-to=".3">The polish goes first.</p>
+      <p class="step" data-from=".3" data-to=".52">Then it browns.</p>
+      <p class="step" data-from=".52" data-to=".9">Then green runs down from the shoulder, where the rain lands.</p>
+      <p class="step" data-from=".9" data-to="1.1">Now it is the colour of the page. It still rings the same&nbsp;note.</p>
+      <button class="strike big" type="button">Strike it again</button>
+    </div>
+    <div class="years" aria-hidden="true"><span class="years-now"><b>0</b> years</span><span class="years-line"></span></div></div>
+  </section>
+
+  <section id="commission" class="chapter" data-name="Commission" style="--len: 1.7">
+    <div class="hold">
+      <form class="commission" autocomplete="off">
+        <h2><label for="inscription">What should it&nbsp;say?</label></h2>
+        <p>Your words are cast in relief, just under the shoulder.</p>
+        <div class="field"><input id="inscription" name="inscription" type="text" maxlength="28" placeholder="Leave it plain" spellcheck="false" enterkeyhint="done" aria-describedby="field-help"><span class="room" aria-hidden="true"></span></div>
+        <p id="field-help" class="help">Up to 28 Latin letters, accents welcome.</p>
+        <div class="take">
+          <button class="big" type="button" data-take="wav">Download the sound</button>
+          <button type="button" data-take="svg">Download the drawing</button>
+          <button type="button" data-take="link">Copy a link to this bell</button>
+        </div>
+        <p class="said" role="status"></p>
+      </form>
+      <button class="strike quiet" type="button">Strike</button>
+      <footer>
+        <p>The sound is worked out from your outline: pitch rises with thickness and falls with the square of the width. Widen the lip and the whole bell grows with it, wall and all. All this is an approximation. A real founder tunes the metal itself, on a lathe. Hum &amp; Tierce is an imagined foundry.</p>
+        <p><a href="../">Back to the other four sites</a></p>
+      </footer>
+    </div>
+  </section>
+</main>
+<noscript><p class="noscript">This page draws and rings a bell, and needs JavaScript to do it.</p></noscript>
+</body>
+</html>

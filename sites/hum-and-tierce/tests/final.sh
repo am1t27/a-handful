@@ -13,7 +13,7 @@ echo "== typing"; s $U --size 1440x900 --wait 100 --scale .5 --script $T/typing.
 echo "== place"; PART=size s $U --size 1440x900 --wait 100 --script $T/round3.mjs
 echo "== hitch"; s $U --size 1440x900 --wait 100 --script $T/hitch.mjs
 echo "== first"; s $U --size 1440x900 --wait 100 --script $T/first.mjs; s $U --size 1440x900 --wait 100 --script $T/release.mjs
-echo "== sent"; s $U --size 1440x900 --wait 100 --scale .5 --script $T/sent.mjs --out $W/ht-u; PART=gift s $U --size 1440x900,390x844 --wait 100 --script $T/round3.mjs --out $P/sent
+echo "== sent"; s $U --size 1440x900 --wait 100 --scale .5 --script $T/sent.mjs --out $W/ht-u; s $U --size 1440x900,390x844 --wait 100 --script $T/gift.mjs --out $P/sent
 echo "== papers"; s $U --size 1440x900 --wait 200 --script $T/papers.mjs
 echo "== freeze"; s "$U?freeze=0.6" --size 1440x900 --wait 200 --scale .7 --out $W/ht-freeze
 export WAIT=600 STOPS=drawing-room:0,loam:0.15,loam:0.62,pour:0.3,pour:0.72,pour:1,tuning:0.4,tower:0.6,weather:0.6,weather:1,commission:1

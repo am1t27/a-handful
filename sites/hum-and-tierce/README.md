@@ -26,7 +26,7 @@ Test hooks: `?nogl`, `?freeze=<seconds>` (the bell mid-ring), `?bell=<18 letters
 - `node tests/render-audio.mjs <dir>`: strikes as WAV with measured partials; `tests/listen.py` reads them with earshot.
 - `tests/final.sh`: all of the browser checks and the screenshot matrix.
 - `tests/clip.mjs`: records the eight second gallery clip.
-- `tests/sent.mjs` (every way out of a sent bell, the sender reloading, no WebGL), `sharps.mjs` (long note names on phones), `contact.mjs` (the blow lands and is held, for every preset), `round3.mjs` (sent bells, tower, the reader's place after a resize), `typing.mjs` (the inscription turning while the field has focus), `first.mjs` and `release.mjs` (slow frames and delay on a first strike, and on a strike right after a handle is let go), `hitch.mjs` (slow frames on a first scroll).
+- `tests/gift.mjs` (the whole message in view, short and full length, no headline first, same weight at both ends), `sent.mjs` (every way out of a sent bell, the sender reloading, no WebGL), `sharps.mjs` (long note names on phones), `contact.mjs` (the blow lands and is held, for every preset), `round3.mjs` (sent bells, tower, the reader's place after a resize), `typing.mjs` (the inscription turning while the field has focus), `first.mjs` and `release.mjs` (slow frames and delay on a first strike, and on a strike right after a handle is let go), `hitch.mjs` (slow frames on a first scroll).
 - `tests/lip.mjs`, `shapes.mjs`, `use.mjs`, `tour.mjs`, `act.mjs`, `touch.mjs`, `extremes.mjs` (labels and headline at all 64 corners of the handle ranges), `round2.mjs`, `levels.mjs`, `gpu.mjs`: scripts for `tools/shot.mjs` (every control, every chapter, motion, real touch events, output levels, frame cost).
 
 ## What is sourced and what is ours

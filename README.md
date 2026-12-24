@@ -1,14 +1,18 @@
 # A handful
 
+**Live: [a-handful.vercel.app](https://a-handful.vercel.app/)**
+
+![The gallery: five bands, one verb each](previews/gallery/desktop-1440-rest.jpg)
+
 Five interactive websites, one for each finger. Each site asks for one gesture, and every motion on it comes from the physics of its subject.
 
 | Verb | Site | What it is |
 |---|---|---|
-| Shelter | `sites/averse` | An umbrella maker's street, seen from straight above in the rain |
-| Strike | `sites/hum-and-tierce` | Draw a bell, cast it, ring what you drew |
-| Blow | `sites/beaufort` | The wind scale, set in type that has to survive it |
-| Hold | `sites/still-standing` | A pop-up book of lost buildings that stand while you hold the page |
-| Feed | `sites/oatway` | A railway planned by slime mould |
+| Shelter | [Averse](https://a-handful.vercel.app/averse/) in `sites/averse` | An umbrella maker's street, seen from straight above in the rain |
+| Strike | [Hum & Tierce](https://a-handful.vercel.app/hum-and-tierce/) in `sites/hum-and-tierce` | Draw a bell, cast it, ring what you drew |
+| Blow | [Beaufort](https://a-handful.vercel.app/beaufort/) in `sites/beaufort` | The wind scale, set in type that has to survive it |
+| Hold | [Still Standing](https://a-handful.vercel.app/still-standing/) in `sites/still-standing` | A pop-up book of lost buildings that stand while you hold the page |
+| Feed | [Oatway](https://a-handful.vercel.app/oatway/) in `sites/oatway` | A railway planned by slime mould |
 
 ## Run it
 
@@ -31,6 +35,8 @@ For live reload, `npm run dev` starts the gallery on 5170 and the sites on 5171 
 Needs Node 22 or newer. Nothing is fetched from the network at runtime.
 
 ## Deploy
+
+The live site is on Vercel, and every push to `main` updates it. The settings are in `vercel.json`.
 
 `npm run build` writes a plain static folder, `dist/`. Upload it to any static host. All paths are relative, so it also works in a subfolder. Serve it over HTTPS: the microphone on Beaufort needs a secure origin (localhost counts as one).
 

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Still Standing, a pop-up book of buildings that are not</title>
+<meta name="description" content="Five lost buildings, engineered in card. Each one stands only while you hold the page open. Print one, cut it and fold it yourself.">
+<meta name="theme-color" content="#c63624">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23cc3a27' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23f2b3ae' d='M3 25 16 21l13 4v3H3zM8 22V9l8-4 8 4v13l-8-3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#crystal-palace">Skip to the first building</a>
+<canvas id="table" aria-hidden="true"></canvas>
+<div id="stills" aria-hidden="true"><p id="pressed"></p></div>
+
+<header>
+  <a class="home" href="#cover">Still Standing</a>
+  <nav class="top" aria-label="Book">
+    <a href="#print">Print one</a>
+    <button type="button" id="sound" aria-pressed="false">Sound is off</button>
+    <a href="../"><span>Back to the shelf</span><b>Shelf</b></a>
+  </nav>
+</header>
+
+<main id="book">
+  <section id="cover" class="leaf" aria-labelledby="t0">
+    <div class="note">
+      <h1 id="t0">Still Standing</h1>
+      <p class="lead">A pop-up book that has to be held open.</p>
+      <p>Hold a page and the building stands. Let go and it is gone again.</p>
+      <p class="acts"><a class="press" href="#crystal-palace">Open the book</a></p>
+    </div>
+  </section>
+
+  <!-- the five spreads are written by src/main.ts from src/data.ts -->
+  <div id="spreads"></div>
+
+  <section id="blank" class="leaf" aria-labelledby="t6">
+    <div class="note">
+      <h2 id="t6">Name one <br>you miss.</h2>
+      <form id="miss">
+        <label for="word">A building, a shop, a kitchen</label>
+        <input id="word" name="word" type="text" maxlength="28" autocomplete="off" spellcheck="false" enterkeyhint="done">
+        <button class="press" type="submit">Press it into the page</button>
+      </form>
+      <p class="small" id="missnote" role="status">Nothing will stand up. It stays in this window and is sent nowhere.</p>
+    </div>
+  </section>
+
+  <section id="print" class="leaf" aria-labelledby="t7">
+    <div class="note">
+      <h2 id="t7">Print one, <br>cut it, <br>fold it.</h2>
+      <p>The Nakagin tower on a single sheet, without glue. Unlike the others, this one is allowed to stay up.</p>
+      <div class="fold">
+        <label for="fold">Fold the sheet</label>
+        <input id="fold" type="range" min="0" max="90" value="0" step="1" aria-valuetext="Flat">
+      </div>
+      <fieldset class="paper">
+        <legend>Paper</legend>
+        <label><input type="radio" name="paper" value="a4" checked> A4</label>
+        <label><input type="radio" name="paper" value="letter"> US Letter</label>
+      </fieldset>
+      <label class="back"><input type="checkbox" id="back"> Put the lines on the back</label>
+      <p class="acts"><button class="press" type="button" id="printit">Print the sheet</button> <a class="plain" id="save" download="nakagin-pop-up-a4.svg" href="#print">Download the SVG</a></p>
+      <details class="how"><summary>How to fold it</summary>
+        <p>Print it at full size on card of 160 to 200 gsm. The small ruler on the sheet should measure 30 mm.</p>
+        <ol></ol>
+      </details>
+      <p class="small colophon">Gutterfold is an invented publisher. The buildings were real; facts are from Wikipedia and the Twentieth Century Society. Set in Dela Gothic One and Familjen Grotesk.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Pages"></nav>
+<div id="sheet" aria-hidden="true"></div>
+<noscript><p class="nojs">Still Standing is a pop-up book of five lost buildings: the Crystal Palace, Pennsylvania Station, the Singer Building, the Hall of Nations and the Nakagin Capsule Tower. It needs JavaScript to open.</p></noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

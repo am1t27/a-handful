@@ -1,0 +1,25 @@
+{
+  "name": "@noidea/still-standing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check:folds": "node scripts/check-folds.ts",
+    "letters": "node scripts/outline-letters.mjs",
+    "check:template": "node scripts/check-template.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "opentype.js": "^2.0.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

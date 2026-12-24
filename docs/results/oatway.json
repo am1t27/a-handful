@@ -1,0 +1,44 @@
+[
+ {
+  "size": "1920x1080",
+  "ratio": 1,
+  "readyMs": 204,
+  "overflowPx": 0,
+  "problems": []
+ },
+ {
+  "size": "1440x900",
+  "ratio": 2,
+  "readyMs": 162,
+  "overflowPx": 0,
+  "problems": []
+ },
+ {
+  "size": "1280x800",
+  "ratio": 1,
+  "readyMs": 155,
+  "overflowPx": 0,
+  "problems": []
+ },
+ {
+  "size": "768x1024",
+  "ratio": 2,
+  "readyMs": 133,
+  "overflowPx": 0,
+  "problems": []
+ },
+ {
+  "size": "390x844",
+  "ratio": 2,
+  "readyMs": 124,
+  "overflowPx": 0,
+  "problems": []
+ },
+ {
+  "size": "360x800",
+  "ratio": 2,
+  "readyMs": 132,
+  "overflowPx": 0,
+  "problems": []
+ }
+]

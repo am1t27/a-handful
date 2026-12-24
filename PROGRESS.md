@@ -14,6 +14,4 @@ All five websites and the gallery are built, reviewed three times each, and test
 - Reach every section by scrolling, not only by links. Layout faults hid there.
 
 ## Open
-- Hum & Tierce: a bell shared by link should show its whole message at once, without the ordinary headline flashing first, and the loam core should lose its mirrored seam.
 - Nobody has listened to the sound, used a real phone, tried Safari or Firefox, or cut and folded the Still Standing sheet.
-- Beaufort's share picture needs its full web address once the site has a home.

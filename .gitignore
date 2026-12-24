@@ -1,0 +1,17 @@
+# installed or generated
+node_modules/
+dist/
+.venv-blender/
+.pw/
+.gpu.lock
+.gpu.lock.*
+*.blend1
+
+# local only
+.DS_Store
+.remember/
+.impeccable/
+previews/wip/
+*.bundle
+.env
+.env.*

@@ -88,7 +88,7 @@ export class Stage {
       this.wall.u.uH.value = H;
       const [a, b] = bandOf(p); for (const q of [u, this.uSmall]) { q.uRadius.value = p.radius; q.uHeight.value = H; q.uBand.value.set(a, b); }
     }
-    this.words.set(bell.text); u.uTextSpan.value = this.uSmall.uTextSpan.value = this.words.span(p);
+    this.words.set(bell.text); u.uTextFit.value = this.uSmall.uTextFit.value = this.words.fit; u.uTextSpan.value = this.uSmall.uTextSpan.value = this.words.span(p);
     u.uTextOn.value = bell.text ? pose.relief : 0; this.uSmall.uTextOn.value = u.uTextOn.value;
     this.aim(pose.side * p.radius);
     u.uRing.value.set(ring.now); u.uAge.value = pose.age; u.uHeat.value = pose.heat; u.uFill.value = pose.fill; u.uTurned.value = pose.turned; u.uTime.value = live.time;

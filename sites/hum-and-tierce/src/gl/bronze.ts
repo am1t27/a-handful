@@ -9,13 +9,13 @@ export interface BronzeUniforms {
   uRing: THREE.IUniform<Float32Array>; uRadius: THREE.IUniform<number>; uHeight: THREE.IUniform<number>;
   uAge: THREE.IUniform<number>; uHeat: THREE.IUniform<number>; uFill: THREE.IUniform<number>;
   uNodes: THREE.IUniform<number>; uSolo: THREE.IUniform<number>; uTurned: THREE.IUniform<number>;
-  uText: THREE.IUniform<THREE.Texture | null>; uTextOn: THREE.IUniform<number>; uBand: THREE.IUniform<THREE.Vector2>; uTextSpan: THREE.IUniform<number>;
+  uText: THREE.IUniform<THREE.Texture | null>; uTextOn: THREE.IUniform<number>; uBand: THREE.IUniform<THREE.Vector2>; uTextSpan: THREE.IUniform<number>; uTextFit: THREE.IUniform<number>;
   uTime: THREE.IUniform<number>;
 }
 export const bronzeUniforms = (): BronzeUniforms => ({
   uRing: { value: new Float32Array(5) }, uRadius: { value: 0.5 }, uHeight: { value: 1 },
   uAge: { value: 0 }, uHeat: { value: 0 }, uFill: { value: 2 }, uNodes: { value: 0 }, uSolo: { value: -1 }, uTurned: { value: 0 },
-  uText: { value: null }, uTextOn: { value: 0 }, uBand: { value: new THREE.Vector2(0.7, 0.8) }, uTextSpan: { value: 0.5 }, uTime: { value: 0 },
+  uText: { value: null }, uTextOn: { value: 0 }, uBand: { value: new THREE.Vector2(0.7, 0.8) }, uTextSpan: { value: 0.5 }, uTextFit: { value: 1 }, uTime: { value: 0 },
 });
 
 const modes = M.map((m, k) => `  { float s = shapeAt(${NODE[k].toFixed(2)}, v), a = uRing[${k}] * s; d += a * cos(${m}. * th); dt -= a * ${m}. * sin(${m}. * th); dv += uRing[${k}] * (shapeAt(${NODE[k].toFixed(2)}, v + .02) - s) * cos(${m}. * th) / .02; }`).join('\n');
@@ -42,7 +42,7 @@ objectNormal = normalize(objectNormal - tang * (g * dt / rr) * length(objectNorm
 transformed.xz += rad * d * g * smoothstep(0., .06 * uRadius, rr);`);
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
-uniform float uAge, uHeat, uFill, uRadius, uHeight, uNodes, uSolo, uTurned, uTextOn, uTextSpan, uTime; uniform vec2 uBand; uniform sampler2D uText;
+uniform float uAge, uHeat, uFill, uRadius, uHeight, uNodes, uSolo, uTurned, uTextOn, uTextSpan, uTextFit, uTime; uniform vec2 uBand; uniform sampler2D uText;
 varying vec3 vP; varying vec2 vB; varying float vDisp;
 ${NOISE}
 vec3 bumpBy(vec3 pos, vec3 n, float h, float face){
@@ -53,7 +53,7 @@ vec3 hot(float t){ // t: 0 cold, 1 pouring
   vec3 c = mix(vec3(.0), vec3(.34,.030,.006), smoothstep(.27,.47,t));
   c = mix(c, vec3(.92,.115,.012), smoothstep(.42,.66,t)); c = mix(c, vec3(2.2,.72,.09), smoothstep(.66,.90,t)); return mix(c, vec3(4.0,2.55,.92), smoothstep(.88,1.,t)); }
 float gPat, gText, gIn, gGround; uniform mat3 normalMatrix;
-vec2 textAt(vec3 p){ return vec2(atan(p.x, p.z) / 6.2831853 / uTextSpan + .5, (vB.x - uBand.x) / (uBand.y - uBand.x)); }
+vec2 textAt(vec3 p){ return vec2(atan(p.x, p.z) / 6.2831853 / uTextSpan + .5, ((vB.x - uBand.x) / (uBand.y - uBand.x) - .5) / uTextFit + .5); }
 float shapeAt(float n, float v){ float b = clamp(1.-v,0.,1.); return n > .01 ? b * (1. - v/n) / (1. + .9*v/n) : pow(b,1.35); }
 `)
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -83,7 +83,7 @@ float shapeAt(float n, float v){ float b = clamp(1.-v,0.,1.); return n > .01 ? b
     if (t.x > 0. && t.x < 1. && t.y > 0. && t.y < 1.) k = texture2D(uText, t).rg * uTextOn;
     gText = k.r;
     // The ground of the band stays as it left the sand, dark and matt; only the letters are rubbed bright.
-    gGround = uTextOn * smoothstep(-.05, .06, t.y) * smoothstep(1.05, .94, t.y);
+    gGround = uTextOn * smoothstep(-.05, .06, (t.y - .5) * uTextFit + .5) * smoothstep(1.05, .94, (t.y - .5) * uTextFit + .5);
     diffuseColor.rgb *= mix(1., .50 - .30 * k.g, gGround * (1. - gText)); diffuseColor.rgb *= 1. + .5 * gText;
   }
 }`)
@@ -114,7 +114,7 @@ metalnessFactor *= 1. - .22 * smoothstep(.15,.45,uAge); metalnessFactor = mix(me
   normal = bumpBy(-vViewPosition, normal, h * uRadius * graze, faceDirection);
   if (gGround > .01) { // letters: slope taken from the height map itself, so the edges stay smooth
     vec2 t = textAt(vP); if (t.x > .002 && t.x < .998 && t.y > .01 && t.y < .99) {
-      float px = 6.2831853 * uTextSpan * length(vP.xz), py = (uBand.y - uBand.x) * uHeight; vec2 e = vec2(.012 * py / px, .012);
+      float px = 6.2831853 * uTextSpan * length(vP.xz), py = (uBand.y - uBand.x) * uHeight * uTextFit; vec2 e = vec2(.012 * py / px, .012);
       float dx = texture2D(uText, t + vec2(e.x, 0.)).r - texture2D(uText, t - vec2(e.x, 0.)).r, dy = texture2D(uText, t + vec2(0., e.y)).r - texture2D(uText, t - vec2(0., e.y)).r;
       vec3 rx = normalize(vec3(vP.z, 0., -vP.x));
       normal = normalize(normal - uTextOn * 1.15 * (normalize(normalMatrix * rx) * dx + normalize(normalMatrix * vec3(0.,1.,0.)) * dy)); } }

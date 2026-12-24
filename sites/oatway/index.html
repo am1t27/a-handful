@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oatway: a railway planned by slime mould</title>
+<meta name="description" content="Oatway is a regional transit agency whose chief planner is a slime mould. Put down some oats, let it plan the railway, and publish the map.">
+<meta name="theme-color" content="#0c0d0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0d0d'/%3E%3Cpath d='M4 23 13 14h6l9-7M16 14v13' fill='none' stroke='%23f6c500' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='14' r='4' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#plan">Skip to planning a line</a>
+<header class="band">
+  <a class="mark" href="#dish">Oatway</a>
+  <nav aria-label="Sections"><ol id="line"></ol></nav>
+</header>
+<main>
+  <section id="dish" class="hero" data-stop="Dish">
+    <div class="hero-sign">
+      <h1>Our chief planner has no brain. <br>The trains run on time.</h1>
+    </div>
+    <div class="hero-foot">
+      <p id="hero-text">Oatway is run by a slime mould, <i lang="la">Physarum polycephalum</i>. We put down oats where people want to go. It works out the railway.</p>
+      <a class="btn" href="#plan">Plan a line</a>
+    </div>
+  </section>
+
+  <section id="service" class="service" data-stop="Service">
+    <h2>Service today</h2>
+    <ul class="status">
+      <li><h3>Bran line</h3><p>Good service.</p></li>
+      <li><h3>Groat line</h3><p>Good service. The line moved 4 mm overnight. Please check your platform.</p></li>
+      <li><h3>Husk line</h3><p>Minor delays. The line is still deciding.</p></li>
+      <li><h3>Chaff line</h3><p>Dormant until it is damp again.</p></li>
+    </ul>
+  </section>
+
+  <section id="plan" class="plan" data-stop="Plan">
+    <div class="sign">
+      <h2 id="plan-title">Plan a line</h2>
+      <p id="plan-help">Press the dish to put down an oat: each one is a station. Drag an oat to move it, press it to name it. The mould does the rest.</p>
+    </div>
+    <div class="stage" id="plan-dish" role="group" aria-label="Planning dish" aria-describedby="plan-help">
+      <p class="empty" id="plan-empty" hidden>The dish is empty. Press anywhere to put down an oat.</p>
+      <form class="rename" id="rename" hidden>
+        <label for="rename-field">Station name, up to 24 letters</label>
+        <input id="rename-field" maxlength="24" autocomplete="off" spellcheck="false">
+        <button type="submit" class="btn small">Save</button>
+        <button type="button" class="btn small" id="rename-remove">Remove</button>
+      </form>
+    </div>
+    <div class="tools">
+      <p class="figures" id="figures" aria-live="polite">The planner is looking for the oats.</p>
+      <div class="row">
+        <div class="set tool-set" role="group" aria-label="Tool">
+          <button type="button" class="btn" data-tool="place" aria-pressed="true">Place</button>
+          <button type="button" class="btn" data-tool="remove" aria-pressed="false">Remove</button>
+          <button type="button" class="btn" data-tool="lamp" aria-pressed="false">Lamp</button>
+        </div>
+        <div class="set lamp-set" role="group" aria-label="Lamp">
+          <select id="plan-line" aria-label="Line to shine the lamp on"></select>
+          <button type="button" class="btn" id="plan-shine">Shine it here</button>
+          <button type="button" class="btn none" id="unlamp">Withdraw the lamps</button>
+        </div>
+        <div class="set station-set" role="group" aria-label="Stations">
+          <button type="button" class="btn" id="add">Add a station for me</button>
+          <button type="button" class="btn" id="clear">Clear</button>
+        </div>
+        <div class="set preset-set" role="group" aria-label="Start from" id="presets"></div>
+        <div class="set go-set">
+          <a class="btn go" id="take" href="#map">Take the map</a>
+          <button type="button" class="btn publish" id="publish">Publish the map</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="take" data-stop="Map">
+    <div class="take-text">
+      <h2>Take the map</h2>
+      <p>This is the network you planned, with your station names on it. If you have not planned one, it is ours.</p>
+      <label for="title">Title on the map</label>
+      <input id="title" maxlength="32" value="Oatway network map" autocomplete="off" spellcheck="false">
+      <button type="button" class="btn" id="download">Download the map (PNG)</button>
+      <p class="fine" id="download-note" aria-live="polite"></p>
+      <a class="plain" id="edit" href="#plan">Change the stations</a>
+    </div>
+    <div class="poster-room"><figure class="poster"><canvas id="poster" width="1860" height="1488" role="img" aria-label="Published network map"></canvas></figure></div>
+  </section>
+
+  <section id="timetable" class="timetable" data-stop="Timetable">
+    <div class="tt-head">
+      <h2>Timetable</h2>
+      <div class="tt-side">
+        <p id="tt-intro">Trains travel at the speed the line grows. All services leave Oatway Central at 06:00.</p>
+        <label for="speed">Growth rate: <output id="speed-out" for="speed">1.0 cm an hour</output></label>
+        <input type="range" id="speed" min="0.1" max="3" step="0.1" value="1">
+        <p class="fine">Published rates run from 0.1 to a few centimetres an hour.</p>
+      </div>
+    </div>
+    <table id="tt">
+      <thead><tr><th scope="col">Station</th><th scope="col">Track</th><th scope="col">Journey</th><th scope="col">Arrives</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Lower Quay</th><td></td><td>to follow</td><td></td></tr>
+        <tr><th scope="row">Osier Bank</th><td></td><td>to follow</td><td></td></tr>
+        <tr><th scope="row">Weirside</th><td></td><td>to follow</td><td></td></tr>
+        <tr><th scope="row">Undercliff</th><td></td><td>to follow</td><td></td></tr>
+        <tr><th scope="row">Mossgate</th><td></td><td>to follow</td><td></td></tr>
+        <tr><th scope="row">Granary</th><td></td><td>to follow</td><td></td></tr>
+        <tr><th scope="row">Sedge Road</th><td></td><td>to follow</td><td></td></tr>
+        <tr><th scope="row">Fernhouse</th><td></td><td>to follow</td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="objections" class="objections" data-stop="Objections">
+    <div class="sign">
+      <h2 id="objections-title">Objections</h2>
+      <p id="objections-text">If you do not want a line, hold a lamp over it. Slime mould avoids light, so the planner will think again.</p>
+    </div>
+    <div class="stage" id="lamp-dish" role="group" aria-label="Objections dish. Press and hold to shine the lamp."></div>
+    <div class="tools">
+      <p class="figures" id="verdict" aria-live="polite">No objections received.</p>
+      <div class="row">
+        <div class="field court-set"><label for="object-line">Line you object to</label><select id="object-line"></select></div>
+        <button type="button" class="btn court-set" id="object-shine">Shine the lamp on it</button>
+        <button type="button" class="btn court-set" id="object-clear">Withdraw all objections</button>
+        <div class="set go-set">
+          <a class="btn go" href="#map">See it on the poster</a>
+          <button type="button" class="btn publish" id="object-publish" disabled>Publish the new map</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="method" data-stop="Method">
+    <h2>How it decides</h2>
+    <ol class="steps">
+      <li><div class="petri" id="petri-search"></div><h3>It goes everywhere</h3><p>From the depot it spreads as a thin sheet, looking for oats. This part is an artist's impression. The next two are worked out.</p></li>
+      <li><div class="petri" id="petri-thicken"></div><h3>It thickens what it uses</h3><p>Fluid runs back and forth through every tube. One that carries more gets wider, and then carries more.</p></li>
+      <li><div class="petri" id="petri-prune"></div><h3>It lets the rest go</h3><p>Tubes that carry little are taken back, and leave a faint print. What stays is short, and mostly has a way round.</p></li>
+    </ol>
+    <div class="study">
+      <div>
+        <p class="lead">In 2010 a team led by Atsushi Tero put 36 food sources where the cities around Tokyo are, and started a slime mould at Tokyo. After about 26 hours it had built something close to the real railway.</p>
+        <p class="cite">Tero and others, <a href="https://doi.org/10.1126/science.1177894">Rules for biologically inspired adaptive network design</a>, Science 327, 439 (2010). Our planner runs the rule from that paper on your oats.</p>
+      </div>
+      <table>
+        <caption>The study's comparison. The tree is the shortest one that joins the cities directly.</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Slime mould</th><th scope="col">Tokyo rail</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Track, against that tree</th><td>1.75 times</td><td>about 1.8 times</td></tr>
+          <tr><th scope="row">Average journey, against that tree (the paper calls this transport efficiency)</th><td>0.85 times</td><td>0.85 times</td></tr>
+          <tr><th scope="row">Single faults that cut somewhere off</th><td>14% lit, 20% unlit</td><td>4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="dormancy" class="dormancy" data-stop="Dormancy">
+    <div class="pin" id="dry-dish">
+      <div class="dorm-sign">
+        <h2>When it dries out, it waits.</h2>
+        <p id="dorm-text">Without water the mould turns into a hard crust. It can stay like that for months, or years, and carry on where it left off.</p>
+        <button type="button" class="btn" id="wet">Add a drop of water</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <p class="foot-mark">Oatway</p>
+  <div>
+    <p>A fictional transit agency. The biology is real, and so is the planning rule.</p>
+    <p>No personal data is collected. The planner would not know what to do with it.</p>
+  </div>
+  <ul>
+    <li><a href="#dish">Back to the depot</a></li>
+    <li><a href="../">Leave the network</a></li>
+    <li><a href="https://doi.org/10.1126/science.1177894">Read the 2010 study</a></li>
+  </ul>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
-# No idea
+# A handful
 
-Five interactive websites and a gallery. Each site asks for one gesture, and every motion on it comes from the physics of its subject.
+Five interactive websites, one for each finger. Each site asks for one gesture, and every motion on it comes from the physics of its subject.
 
 | Verb | Site | What it is |
 |---|---|---|

@@ -2,42 +2,42 @@
  {
   "size": "1920x1080",
   "ratio": 1,
-  "readyMs": 382,
+  "readyMs": 1944,
   "overflowPx": 0,
   "problems": []
  },
  {
   "size": "1440x900",
   "ratio": 2,
-  "readyMs": 349,
+  "readyMs": 393,
   "overflowPx": 0,
   "problems": []
  },
  {
   "size": "1280x800",
   "ratio": 1,
-  "readyMs": 354,
+  "readyMs": 379,
   "overflowPx": 0,
   "problems": []
  },
  {
   "size": "768x1024",
   "ratio": 2,
-  "readyMs": 348,
+  "readyMs": 376,
   "overflowPx": 0,
   "problems": []
  },
  {
   "size": "390x844",
   "ratio": 2,
-  "readyMs": 336,
+  "readyMs": 372,
   "overflowPx": 0,
   "problems": []
  },
  {
   "size": "360x800",
   "ratio": 2,
-  "readyMs": 352,
+  "readyMs": 384,
   "overflowPx": 0,
   "problems": []
  }

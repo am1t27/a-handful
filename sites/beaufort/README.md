@@ -49,4 +49,4 @@ Facts come from `research/facts.md`. Land and sea descriptions use the common mo
 ## Licences
 
 - Science Gothic, copyright 2025 The Science Gothic Project Authors, SIL Open Font License 1.1. The licence is in `public/fonts/OFL.txt`. `science-gothic-text.woff2` is a subset, and `masters.json` and `masters.bin` are outlines derived from the same font.
-- No other fonts, pictures or sound files. The wind is synthesised, and `public/og.jpg` (the share picture) is a capture of force 8. Its address in `index.html` is relative, so make it absolute when the site has a home.
+- No other fonts, pictures or sound files. The wind is synthesised, and `public/og.jpg` (the share picture) is a capture of force 8. Its full address is in `index.html`, so change it there if the site moves.

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Beaufort: the wind scale, set in type</title>
+    <meta name="description" content="The Beaufort scale as thirteen plates of type. The scrollbar is wind speed, and you can blow on the page.">
+    <meta property="og:title" content="Beaufort: the wind scale, set in type">
+    <meta property="og:description" content="The scrollbar is wind speed, and the type has to survive it.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="./og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#dfeaf0">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f0672a'/%3E%3Cpath d='M28 20H5L2 7M10 20 7 7M15 20l-2-6' stroke='%232b1140' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
+    <link rel="preload" href="./fonts/science-gothic-text.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/src/style.css">
+    <script>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="skip" href="#force-0">Skip to the scale</a>
+    <canvas id="sheet" aria-hidden="true"></canvas>
+
+    <header class="bar">
+      <a class="tint home" href="../">Fetch Press</a>
+      <div class="tools">
+        <button class="tint" type="button" id="mic" aria-pressed="false" aria-describedby="mic-note">Microphone</button>
+        <button class="tint" type="button" id="gust">Gust</button>
+        <button class="tint" type="button" id="sound" aria-pressed="false">Sound</button>
+        <button class="tint solid" type="button" id="ask">What is moving outside?</button>
+      </div>
+    </header>
+
+    <nav class="rail" aria-label="Forces 0 to 12"><ol><!--rail--></ol></nav>
+
+    <main>
+      <template id="hero">
+        <div class="cap hero">
+          <h1>Beaufort</h1>
+          <h2 id="h0">Force 0<span class="vh">, Calm</span>. Smoke rises vertically; sea like a mirror.</h2>
+          <p class="how">The wind scale, set in type. Scroll to raise the wind. Blow, or press and hold anywhere, and the page gusts.</p>
+          <p class="act"><button type="button" class="big" id="mic2">Blow into the microphone</button> <button class="take" type="button" data-take="0">Take this plate</button></p>
+          <p class="note" id="mic-note">It asks first. The sound stays on this device and is never recorded.</p>
+        </div>
+      </template>
+      <!--plates-->
+      <section class="plate p13" id="eye" data-n="13" aria-labelledby="h13" style="--field:#eaf1f6;--ink:#17124f"><div class="stage">
+        <div class="cap"><h2 id="h13">The eye</h2><p>Blow if you like. Nothing in here moves.</p></div></div>
+      </section>
+
+      <section class="colophon" id="colophon" aria-labelledby="hc">
+        <h2 id="hc">The scale in full</h2>
+        <div class="scroller" tabindex="0" role="region" aria-label="The Beaufort scale as a table">
+        <table role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Force</th><th scope="col" role="columnheader">Knots</th><th scope="col" role="columnheader">Kilometres an hour</th><th scope="col" role="columnheader">Metres a second</th><th scope="col" role="columnheader">Waves, open sea</th><th scope="col" role="columnheader">What a man-of-war could carry, 1831</th></tr></thead>
+          <tbody role="rowgroup"><!--table-->
+          </tbody>
+        </table>
+        </div>
+        <div class="notes">
+          <h3>Notes</h3>
+          <p>Francis Beaufort commanded HMS Woolwich from 1805 and set his scale down in a diary entry dated January 1806. He gave the reason himself: "nothing can carry a more uncertain idea of wind and weather than the old expressions".</p>
+          <p>His first version ran from 0 to 13. He cut it to 0 to 12 in 1807. It measured the ship, not the air: how fast she would go in a light wind, and how much sail she could still carry in a strong one.</p>
+          <p>The Royal Navy made it compulsory in log books from December 1838. George Simpson worked on the scale from 1906 and matched the numbers to measured wind speeds, using five British stations. He had six observations at force 10.</p>
+          <p>Forces 13 to 17 were added in 1946. They are not in this edition. There was no type left.</p>
+        </div>
+        <div class="notes">
+          <h3>Colophon</h3>
+          <p>Every letter is Science Gothic, thin and narrow at force 0, black and wide at force 12. The large letters are drawn from the font's own outlines, and the wind moves each point of them. Science Gothic is used under the SIL Open Font License 1.1.</p>
+          <p>The land and sea descriptions use one wording throughout: the common modern text as the US National Weather Service publishes it, with long sea entries shortened. It is not Simpson's 1906 text, and sources disagree on whether the land descriptions date from 1906 or from 1916 and 1923. That text gives no land description for force 12, so the single word there comes from Wikipedia's table. The 1831 sail descriptions are Beaufort's, abridged. The names, knots and wave heights follow the Met Office, except that it calls force 9 a severe gale. The kilometres an hour and metres a second are from Wikipedia's table.</p>
+          <p>Fetch Press does not exist. Fetch is the distance that wind has travelled over open water.</p>
+          <p class="end"><a href="#force-0" data-go="0">Back to calm</a> <a href="../">See the other sites</a></p>
+        </div>
+      </section>
+    </main>
+
+    <p class="say" id="say" role="status" aria-live="polite"></p>
+
+    <dialog id="window" aria-labelledby="hw">
+      <div class="win">
+        <div class="win-top"><h2 id="hw">Look out of a window. What is moving?</h2><button type="button" class="close" data-close>Close</button></div>
+        <ol><!--see--></ol>
+      </div>
+    </dialog>
+
+    <dialog id="print" aria-labelledby="hp">
+      <div class="press">
+        <canvas id="proof" width="800" height="1200" role="img" aria-label="Preview of the plate"></canvas>
+        <div class="press-text">
+          <h2 id="hp">Today's plate</h2>
+          <p id="ptext">Blow, and the plate prints at your strongest breath.</p>
+          <p class="act"><button type="button" class="big line" id="puff">Hold to blow</button> <button type="button" class="big" id="save">Save the plate</button></p>
+          <p class="note">A PNG, 1600 by 2400 pixels, made on this device.</p>
+          <button type="button" class="close" data-close>Close</button>
+        </div>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
